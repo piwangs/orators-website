@@ -93,10 +93,12 @@
         .slider-container {
             margin-top: 82px; 
             width: 100%;
-            height: 65vh; /* Slightly taller to accommodate full photos */
+            /* This aspect ratio matches your 3:2 event photos perfectly */
+            aspect-ratio: 3 / 2; 
+            max-height: 85vh; /* Prevents it from being too tall on huge screens */
             position: relative;
             overflow: hidden;
-            background-color: #000; /* Black background for the letterbox bars */
+            background-color: #000; 
         }
 
         .slide {
@@ -120,8 +122,49 @@
         .slide img {
             width: 100%;
             height: 100%;
-            /* THIS IS THE FIX: 'contain' ensures the whole photo is visible */
-            object-fit: contain; 
+            /* Using 'cover' now, but the frame is the right shape so nothing gets chopped! */
+            object-fit: cover; 
+        }
+
+        /* Dark gradient overlay for text readability */
+        .slide::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            pointer-events: none;
+        }
+
+        /* Slide Text Overlay (Optional, makes it look premium) */
+        .slide-text {
+            position: absolute;
+            bottom: 40px;
+            left: 50px;
+            z-index: 5;
+            color: white;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 0.3s;
+        }
+
+        .slide.active .slide-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .slide-text p {
+            font-size: 1.2rem;
+            color: var(--accent-pink);
+            font-weight: bold;
         }
 
         /* Slider Navigation Arrows */
@@ -158,17 +201,17 @@
         /* Slider Dots */
         .slider-dots {
             position: absolute;
-            bottom: 15px;
+            bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 10px;
+            gap: 12px;
             z-index: 10;
         }
 
         .dot {
-            width: 12px;
-            height: 12px;
+            width: 14px;
+            height: 14px;
             background-color: rgba(255, 255, 255, 0.5);
             border-radius: 50%;
             cursor: pointer;
@@ -177,7 +220,8 @@
 
         .dot.active {
             background-color: var(--accent-pink);
-            transform: scale(1.2);
+            transform: scale(1.3);
+            border: 2px solid white;
         }
 
         /* Hero Text Section (Below Slider) */
@@ -320,15 +364,16 @@
         .profile-img-container {
             width: 100%;
             height: 350px;
-            background-color: #222;
+            background-color: #111;
             overflow: hidden;
         }
 
         .profile-img-container img {
             width: 100%;
             height: 100%;
-            /* Changed to 'contain' so faces in profile cards are not cut off either */
+            /* Keeps the person fully in frame for profiles */
             object-fit: contain; 
+            background-color: #1a1a1a;
         }
 
         .profile-content {
@@ -398,11 +443,14 @@
             margin-bottom: 2rem;
         }
 
+        /* Responsive adjustments */
         @media (max-width: 768px) {
             .nav-links { display: none; }
             .hero-text h1 { font-size: 2.5rem; }
             .section { padding: 3rem 5%; }
-            .slider-container { height: 40vh; }
+            .slide-text h2 { font-size: 1.5rem; }
+            .slide-text p { font-size: 0.9rem; }
+            .slide-text { bottom: 20px; left: 20px; }
             .prev, .next { padding: 10px; font-size: 20px; }
         }
     </style>
@@ -425,33 +473,68 @@
 
     <!-- EVENT SLIDER -->
     <div class="slider-container">
+        
         <!-- Slide 1 -->
         <div class="slide active">
-            <img src="events/event1.jpg" alt="Event 1" onerror="this.src='https://via.placeholder.com/1200x600/222222/FFFFFF?text=Upload+event1.jpg'">
+            <img src="events/event1.jpg" alt="Event 1" onerror="this.src='https://via.placeholder.com/1200x800/222222/FFFFFF?text=Upload+event1.jpg'">
+            <div class="slide-text">
+                <h2>Mastering the Stage</h2>
+                <p>Building Confident Communicators</p>
+            </div>
         </div>
+        
         <!-- Slide 2 -->
         <div class="slide">
-            <img src="events/event2.jpg" alt="Event 2" onerror="this.src='https://via.placeholder.com/1200x600/222222/FFFFFF?text=Upload+event2.jpg'">
+            <img src="events/event2.jpg" alt="Event 2" onerror="this.src='https://via.placeholder.com/1200x800/222222/FFFFFF?text=Upload+event2.jpg'">
+            <div class="slide-text">
+                <h2>Celebrating Success</h2>
+                <p>Honoring Our Graduates</p>
+            </div>
         </div>
+        
         <!-- Slide 3 -->
         <div class="slide">
-            <img src="events/event3.jpg" alt="Event 3" onerror="this.src='https://via.placeholder.com/1200x600/222222/FFFFFF?text=Upload+event3.jpg'">
+            <img src="events/event3.jpg" alt="Event 3" onerror="this.src='https://via.placeholder.com/1200x800/222222/FFFFFF?text=Upload+event3.jpg'">
+            <div class="slide-text">
+                <h2>Community & Growth</h2>
+                <p>Learning Together</p>
+            </div>
         </div>
+        
         <!-- Slide 4 -->
         <div class="slide">
-            <img src="events/event4.jpg" alt="Event 4" onerror="this.src='https://via.placeholder.com/1200x600/222222/FFFFFF?text=Upload+event4.jpg'">
+            <img src="events/event4.jpg" alt="Event 4" onerror="this.src='https://via.placeholder.com/1200x800/222222/FFFFFF?text=Upload+event4.jpg'">
+            <div class="slide-text">
+                <h2>Next Generation Leaders</h2>
+                <p>Empowering Every Voice</p>
+            </div>
         </div>
+        
         <!-- Slide 5 -->
         <div class="slide">
-            <img src="events/event5.jpg" alt="Event 5" onerror="this.src='https://via.placeholder.com/1200x600/222222/FFFFFF?text=Upload+event5.jpg'">
+            <img src="events/event5.jpg" alt="Event 5" onerror="this.src='https://via.placeholder.com/1200x800/222222/FFFFFF?text=Upload+event5.jpg'">
+            <div class="slide-text">
+                <h2>Achieving Excellence</h2>
+                <p>Graduation Ceremony Highlights</p>
+            </div>
         </div>
+        
         <!-- Slide 6 -->
         <div class="slide">
-            <img src="events/event6.jpg" alt="Event 6" onerror="this.src='https://via.placeholder.com/1200x600/222222/FFFFFF?text=Upload+event6.jpg'">
+            <img src="events/event6.jpg" alt="Event 6" onerror="this.src='https://via.placeholder.com/1200x800/222222/FFFFFF?text=Upload+event6.jpg'">
+            <div class="slide-text">
+                <h2>Speaking with Confidence</h2>
+                <p>Transforming Stage Fright</p>
+            </div>
         </div>
+        
         <!-- Slide 7 -->
         <div class="slide">
-            <img src="events/event7.jpg" alt="Event 7" onerror="this.src='https://via.placeholder.com/1200x600/222222/FFFFFF?text=Upload+event7.jpg'">
+            <img src="events/event7.jpg" alt="Event 7" onerror="this.src='https://via.placeholder.com/1200x800/222222/FFFFFF?text=Upload+event7.jpg'">
+            <div class="slide-text">
+                <h2>Recognizing Talent</h2>
+                <p>Rewarding Hard Work</p>
+            </div>
         </div>
 
         <!-- Next and previous buttons -->
@@ -858,19 +941,19 @@
             clearInterval(slideInterval); 
             slideIndex = n;
             showSlides(slideIndex);
-            slideInterval = setInterval(() => { changeSlide(1) }, 4000); 
+            slideInterval = setInterval(() => { changeSlide(1) }, 5000); 
         }
 
         // Function for Next/Prev arrows
         function changeSlide(n) {
             clearInterval(slideInterval);
             showSlides(slideIndex += n);
-            slideInterval = setInterval(() => { changeSlide(1) }, 4000);
+            slideInterval = setInterval(() => { changeSlide(1) }, 5000);
         }
 
         // Initialize slider
         showSlides(slideIndex);
-        slideInterval = setInterval(() => { changeSlide(1) }, 4000); // Auto-advance every 4s
+        slideInterval = setInterval(() => { changeSlide(1) }, 5000); // Auto-advance every 5s
     </script>
 </body>
 </html>
