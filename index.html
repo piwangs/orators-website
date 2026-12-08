@@ -6,17 +6,17 @@
     <title>Orators Centerstage Academy</title>
     <style>
         /* =========================================
-           BRAND COLORS - Based on Brand Foundation
+           BRAND COLORS - Light Theme Based on Guidelines
            ========================================= */
         :root {
             --brand-pink: #EC008C;      /* Headlines and calls to action */
             --brand-blue: #00AEEF;      /* Support colour and highlights */
-            --brand-charcoal: #1A1C24;  /* Text, with plenty of white space (Used as BG) */
+            --brand-charcoal: #1A1C24;  /* Text, with plenty of white space */
             
-            --bg-darker: #121318;       /* Slightly darker than charcoal for depth */
-            --bg-lighter: #252832;      /* Slightly lighter than charcoal for cards */
-            --text-white: #FFFFFF;      /* Plenty of white space */
-            --text-gray: #B0B3C6;       /* Readable muted text on dark bg */
+            --bg-white: #FFFFFF;        /* Main background */
+            --bg-light-gray: #F4F6F8;   /* Section backgrounds for contrast */
+            --border-light: #E0E4E8;    /* Subtle borders */
+            --text-muted: #5A5D6B;      /* Softer text for bios */
             
             --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
@@ -30,8 +30,8 @@
 
         body {
             font-family: var(--font-main);
-            background-color: var(--brand-charcoal);
-            color: var(--text-white);
+            background-color: var(--bg-white);
+            color: var(--brand-charcoal);
             line-height: 1.6;
             overflow-x: hidden;
         }
@@ -40,6 +40,7 @@
             text-transform: uppercase;
             font-weight: 800;
             letter-spacing: 1px;
+            color: var(--brand-charcoal);
         }
 
         a {
@@ -54,7 +55,7 @@
 
         /* Navigation */
         nav {
-            background-color: rgba(26, 28, 36, 0.95); /* Charcoal with opacity */
+            background-color: rgba(255, 255, 255, 0.95); /* White with opacity */
             padding: 1rem 5%;
             display: flex;
             justify-content: space-between;
@@ -63,7 +64,8 @@
             width: 100%;
             top: 0;
             z-index: 1000;
-            border-bottom: 2px solid var(--bg-lighter);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             backdrop-filter: blur(5px);
         }
 
@@ -73,7 +75,6 @@
             gap: 15px;
         }
 
-        /* Placeholder for the sharp vector microphone logo */
         .logo-container img {
             height: 50px; 
             width: auto;
@@ -86,8 +87,8 @@
         }
 
         .nav-links a {
-            color: var(--text-white);
-            font-weight: 600;
+            color: var(--brand-charcoal);
+            font-weight: 700;
             font-size: 0.9rem;
             text-transform: uppercase;
         }
@@ -104,7 +105,7 @@
             max-height: 85vh; 
             position: relative;
             overflow: hidden;
-            background-color: var(--bg-darker); 
+            background-color: var(--bg-light-gray); 
         }
 
         .slide {
@@ -131,14 +132,14 @@
             object-fit: cover; 
         }
 
-        /* Dark gradient overlay for text readability */
+        /* Dark gradient overlay ONLY at the bottom for text readability */
         .slide::after {
             content: '';
             position: absolute;
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 50%;
+            height: 40%;
             background: linear-gradient(to top, rgba(26, 28, 36, 0.9), transparent);
             pointer-events: none;
         }
@@ -149,7 +150,7 @@
             bottom: 40px;
             left: 50px;
             z-index: 5;
-            color: var(--text-white);
+            color: #FFFFFF;
             opacity: 0;
             transform: translateY(20px);
             transition: all 0.8s ease 0.3s;
@@ -163,6 +164,7 @@
         .slide-text h2 {
             font-size: 2.5rem;
             margin-bottom: 5px;
+            color: #FFFFFF;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         }
 
@@ -218,7 +220,7 @@
         .dot {
             width: 14px;
             height: 14px;
-            background-color: rgba(255, 255, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.5);
             border-radius: 50%;
             cursor: pointer;
             transition: background-color 0.3s;
@@ -232,13 +234,13 @@
 
         /* Hero Text Section */
         .hero-text {
-            padding: 4rem 5%;
+            padding: 5rem 5%;
             text-align: center;
-            background-color: var(--bg-darker);
+            background-color: var(--bg-white);
         }
 
         .hero-text h1 {
-            font-size: 3rem;
+            font-size: 3.5rem;
             margin-bottom: 1rem;
             color: var(--brand-pink); /* Headline color per brand guide */
         }
@@ -247,11 +249,11 @@
             font-size: 1.2rem;
             max-width: 800px;
             margin: 0 auto 2rem;
-            color: var(--text-white);
+            color: var(--text-muted);
         }
 
         .btn {
-            padding: 12px 30px;
+            padding: 14px 35px;
             border-radius: 5px;
             font-weight: bold;
             text-transform: uppercase;
@@ -265,29 +267,30 @@
         .btn-primary {
             background-color: var(--brand-pink);
             color: white;
+            box-shadow: 0 4px 15px rgba(236, 0, 140, 0.3);
         }
 
         .btn-primary:hover {
-            background-color: #d1007b; /* Slightly darker pink for hover */
-            transform: scale(1.05);
+            background-color: #d1007b; 
+            transform: translateY(-2px);
             color: white;
         }
 
         /* Sections */
         .section {
             padding: 5rem 10%;
-            background-color: var(--brand-charcoal);
+            background-color: var(--bg-white);
         }
 
         .section-alt {
-            background-color: var(--bg-darker);
+            background-color: var(--bg-light-gray);
         }
 
         .section-title {
             text-align: center;
             font-size: 2.5rem;
             margin-bottom: 3rem;
-            color: var(--text-white);
+            color: var(--brand-charcoal);
         }
 
         .section-title::after {
@@ -295,7 +298,7 @@
             display: block;
             width: 80px;
             height: 4px;
-            background-color: var(--brand-blue); /* Support color */
+            background-color: var(--brand-blue); 
             margin: 10px auto 0;
         }
 
@@ -307,27 +310,31 @@
         }
 
         .stat-card {
-            background-color: var(--bg-lighter);
+            background-color: var(--bg-white);
             padding: 2rem;
             text-align: center;
             border-radius: 8px;
+            border: 1px solid var(--border-light);
             border-bottom: 4px solid var(--brand-blue);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
             transition: transform 0.3s;
         }
         
         .stat-card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
         }
 
         .stat-card h3 {
             font-size: 2.5rem;
-            color: var(--brand-pink); /* Highlight color */
+            color: var(--brand-pink); 
             margin-bottom: 0.5rem;
         }
 
         .stat-card p {
             font-size: 0.9rem;
-            color: var(--text-gray);
+            color: var(--text-muted);
+            font-weight: 600;
         }
 
         .programs-grid {
@@ -337,11 +344,12 @@
         }
 
         .program-card {
-            background-color: var(--bg-lighter);
+            background-color: var(--bg-white);
             padding: 2rem;
             border-radius: 8px;
             text-align: center;
-            border: 1px solid #333;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
             transition: transform 0.3s, border-color 0.3s;
         }
 
@@ -352,7 +360,7 @@
 
         .price {
             font-size: 1.5rem;
-            color: var(--brand-blue); /* Support color */
+            color: var(--brand-blue); 
             font-weight: bold;
             margin: 1rem 0;
         }
@@ -365,24 +373,26 @@
         }
 
         .profile-card {
-            background-color: var(--bg-lighter);
+            background-color: var(--bg-white);
             border-radius: 10px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-            transition: transform 0.3s ease;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .profile-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(236, 0, 140, 0.1); /* Subtle pink shadow */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: var(--brand-blue);
         }
 
         .profile-img-container {
             width: 100%;
             height: 350px;
-            background-color: var(--bg-darker);
+            background-color: var(--bg-light-gray);
             overflow: hidden;
         }
 
@@ -401,14 +411,14 @@
 
         .profile-name {
             font-size: 1.5rem;
-            color: var(--text-white);
+            color: var(--brand-charcoal);
             margin-bottom: 0.5rem;
             line-height: 1.2;
         }
 
         .profile-title {
             font-size: 0.85rem;
-            color: var(--brand-pink); /* Highlight color */
+            color: var(--brand-pink); 
             margin-bottom: 1rem;
             font-weight: bold;
             text-transform: uppercase;
@@ -416,7 +426,7 @@
 
         .profile-bio {
             font-size: 0.9rem;
-            color: var(--text-gray);
+            color: var(--text-muted);
             flex-grow: 1;
         }
 
@@ -428,31 +438,36 @@
         }
 
         .team-member, .impact-item {
-            background-color: var(--bg-lighter);
+            background-color: var(--bg-white);
             padding: 1.5rem;
             border-radius: 8px;
+            border: 1px solid var(--border-light);
             border-left: 4px solid var(--brand-blue);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
         }
 
         .team-member h4 {
-            color: var(--text-white);
+            color: var(--brand-charcoal);
             margin-bottom: 0.5rem;
         }
         
-        .team-member p {
-            color: var(--text-gray);
+        .team-member p, .impact-item {
+            color: var(--text-muted);
         }
 
         footer {
-            background-color: var(--bg-darker);
+            background-color: var(--brand-charcoal); /* Keep footer dark for contrast */
             padding: 3rem 10%;
             text-align: center;
-            border-top: 2px solid var(--bg-lighter);
         }
 
         footer p {
-            color: var(--text-gray);
+            color: #B0B3C6;
             margin-bottom: 1rem;
+        }
+
+        footer h2 {
+            color: var(--brand-blue);
         }
 
         .contact-info {
@@ -461,7 +476,12 @@
             gap: 2rem;
             flex-wrap: wrap;
             margin-bottom: 2rem;
-            color: var(--text-white);
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+        
+        footer a {
+            color: var(--brand-pink);
         }
 
         /* Responsive adjustments */
@@ -482,7 +502,7 @@
     <nav>
         <div class="logo-container">
             <!-- Ensure this points to your new, sharper vector logo -->
-            <img src="logo/logo.jpg" alt="Orators Centerstage Logo" onerror="this.src='https://via.placeholder.com/150x50/1A1C24/00AEEF?text=Logo+Missing'">
+            <img src="logo/logo.jpg" alt="Orators Centerstage Logo" onerror="this.src='https://via.placeholder.com/150x50/FFFFFF/1A1C24?text=Logo+Missing'">
         </div>
         <div class="nav-links">
             <a href="#about">About</a>
@@ -498,7 +518,7 @@
         
         <!-- Slide 1 -->
         <div class="slide active">
-            <img src="events/event1.jpg" alt="Event 1" onerror="this.src='https://via.placeholder.com/1200x800/1A1C24/FFFFFF?text=Upload+event1.jpg'">
+            <img src="events/event1.jpg" alt="Event 1" onerror="this.src='https://via.placeholder.com/1200x800/F4F6F8/1A1C24?text=Upload+event1.jpg'">
             <div class="slide-text">
                 <h2>Mastering the Stage</h2>
                 <p>Building Confident Communicators</p>
@@ -507,7 +527,7 @@
         
         <!-- Slide 2 -->
         <div class="slide">
-            <img src="events/event2.jpg" alt="Event 2" onerror="this.src='https://via.placeholder.com/1200x800/1A1C24/FFFFFF?text=Upload+event2.jpg'">
+            <img src="events/event2.jpg" alt="Event 2" onerror="this.src='https://via.placeholder.com/1200x800/F4F6F8/1A1C24?text=Upload+event2.jpg'">
             <div class="slide-text">
                 <h2>Celebrating Success</h2>
                 <p>Honoring Our Graduates</p>
@@ -516,7 +536,7 @@
         
         <!-- Slide 3 -->
         <div class="slide">
-            <img src="events/event3.jpg" alt="Event 3" onerror="this.src='https://via.placeholder.com/1200x800/1A1C24/FFFFFF?text=Upload+event3.jpg'">
+            <img src="events/event3.jpg" alt="Event 3" onerror="this.src='https://via.placeholder.com/1200x800/F4F6F8/1A1C24?text=Upload+event3.jpg'">
             <div class="slide-text">
                 <h2>Community & Growth</h2>
                 <p>Learning Together</p>
@@ -525,7 +545,7 @@
         
         <!-- Slide 4 -->
         <div class="slide">
-            <img src="events/event4.jpg" alt="Event 4" onerror="this.src='https://via.placeholder.com/1200x800/1A1C24/FFFFFF?text=Upload+event4.jpg'">
+            <img src="events/event4.jpg" alt="Event 4" onerror="this.src='https://via.placeholder.com/1200x800/F4F6F8/1A1C24?text=Upload+event4.jpg'">
             <div class="slide-text">
                 <h2>Next Generation Leaders</h2>
                 <p>Empowering Every Voice</p>
@@ -534,7 +554,7 @@
         
         <!-- Slide 5 -->
         <div class="slide">
-            <img src="events/event5.jpg" alt="Event 5" onerror="this.src='https://via.placeholder.com/1200x800/1A1C24/FFFFFF?text=Upload+event5.jpg'">
+            <img src="events/event5.jpg" alt="Event 5" onerror="this.src='https://via.placeholder.com/1200x800/F4F6F8/1A1C24?text=Upload+event5.jpg'">
             <div class="slide-text">
                 <h2>Achieving Excellence</h2>
                 <p>Graduation Ceremony Highlights</p>
@@ -543,7 +563,7 @@
         
         <!-- Slide 6 -->
         <div class="slide">
-            <img src="events/event6.jpg" alt="Event 6" onerror="this.src='https://via.placeholder.com/1200x800/1A1C24/FFFFFF?text=Upload+event6.jpg'">
+            <img src="events/event6.jpg" alt="Event 6" onerror="this.src='https://via.placeholder.com/1200x800/F4F6F8/1A1C24?text=Upload+event6.jpg'">
             <div class="slide-text">
                 <h2>Speaking with Confidence</h2>
                 <p>Transforming Stage Fright</p>
@@ -552,7 +572,7 @@
         
         <!-- Slide 7 -->
         <div class="slide">
-            <img src="events/event7.jpg" alt="Event 7" onerror="this.src='https://via.placeholder.com/1200x800/1A1C24/FFFFFF?text=Upload+event7.jpg'">
+            <img src="events/event7.jpg" alt="Event 7" onerror="this.src='https://via.placeholder.com/1200x800/F4F6F8/1A1C24?text=Upload+event7.jpg'">
             <div class="slide-text">
                 <h2>Recognizing Talent</h2>
                 <p>Rewarding Hard Work</p>
@@ -585,7 +605,7 @@
     <!-- About Section -->
     <section id="about" class="section">
         <h2 class="section-title">Who We Are</h2>
-        <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: var(--text-gray);">
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: var(--text-muted); font-size: 1.1rem;">
             The Orators CenterStage Academy was born from a simple yet powerful belief: everyone deserves to be heard. We recognized that many brilliant minds remain unheard simply because they lack the confidence or skills to express themselves effectively. Today, we're proud to have helped thousands of students, professionals, and executives find their voice.
         </p>
         
@@ -616,22 +636,22 @@
             <div class="program-card">
                 <h3>Executive</h3>
                 <div class="price">UGX 600,000</div>
-                <p style="color: var(--text-gray);">Public Speaking Package</p>
+                <p style="color: var(--text-muted); font-weight: 500;">Public Speaking Package</p>
             </div>
             <div class="program-card">
                 <h3>Global Star</h3>
                 <div class="price">UGX 350,000</div>
-                <p style="color: var(--text-gray);">Public Speaking Package (Ordinary)</p>
+                <p style="color: var(--text-muted); font-weight: 500;">Public Speaking Package (Ordinary)</p>
             </div>
             <div class="program-card">
                 <h3>University Defence</h3>
                 <div class="price">UGX 250,000</div>
-                <p style="color: var(--text-gray);">Project Defence Package</p>
+                <p style="color: var(--text-muted); font-weight: 500;">Project Defence Package</p>
             </div>
             <div class="program-card">
                 <h3>Young Orators</h3>
                 <div class="price">UGX 300,000</div>
-                <p style="color: var(--text-gray);">Public Speaking Package</p>
+                <p style="color: var(--text-muted); font-weight: 500;">Public Speaking Package</p>
             </div>
         </div>
     </section>
@@ -644,7 +664,7 @@
             <!-- Profile 1 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/1.jpg" alt="NANKYA PROSSY" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+1.jpg'">
+                    <img src="images/1.jpg" alt="NANKYA PROSSY" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+1.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">NANKYA PROSSY</h3>
@@ -656,7 +676,7 @@
             <!-- Profile 2 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/2.jpg" alt="Ayebare Cinderella" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+2.jpg'">
+                    <img src="images/2.jpg" alt="Ayebare Cinderella" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+2.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">Ayebare Cinderella</h3>
@@ -668,7 +688,7 @@
             <!-- Profile 3 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/3.jpg" alt="Namakula MARGARET" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+3.jpg'">
+                    <img src="images/3.jpg" alt="Namakula MARGARET" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+3.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">Namakula MARGARET</h3>
@@ -680,7 +700,7 @@
             <!-- Profile 4 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/4.jpg" alt="Kampame Ophelea" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+4.jpg'">
+                    <img src="images/4.jpg" alt="Kampame Ophelea" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+4.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">Kampame Ophelea</h3>
@@ -692,7 +712,7 @@
             <!-- Profile 5 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/5.jpg" alt="Bave josephine" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+5.jpg'">
+                    <img src="images/5.jpg" alt="Bave josephine" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+5.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">Bave josephine</h3>
@@ -704,7 +724,7 @@
             <!-- Profile 6 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/6.jpg" alt="NGOGA RUGIRA" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+6.jpg'">
+                    <img src="images/6.jpg" alt="NGOGA RUGIRA" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+6.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">NGOGA RUGIRA</h3>
@@ -716,7 +736,7 @@
             <!-- Profile 7 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/7.jpg" alt="Naluwagga Mary" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+7.jpg'">
+                    <img src="images/7.jpg" alt="Naluwagga Mary" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+7.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">Naluwagga Mary</h3>
@@ -728,7 +748,7 @@
             <!-- Profile 8 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/8.jpg" alt="DOLLAR JETTY" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+8.jpg'">
+                    <img src="images/8.jpg" alt="DOLLAR JETTY" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+8.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">DOLLAR JETTY</h3>
@@ -740,7 +760,7 @@
             <!-- Profile 9 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/9.jpg" alt="Angella M.Senfuma" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+9.jpg'">
+                    <img src="images/9.jpg" alt="Angella M.Senfuma" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+9.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">Angella M.Senfuma</h3>
@@ -752,7 +772,7 @@
             <!-- Profile 10 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/10.jpg" alt="Mariam WAKKA" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+10.jpg'">
+                    <img src="images/10.jpg" alt="Mariam WAKKA" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+10.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">Mariam WAKKA</h3>
@@ -764,7 +784,7 @@
             <!-- Profile 11 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/11.jpg" alt="DAVINE ODIPIO" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+11.jpg'">
+                    <img src="images/11.jpg" alt="DAVINE ODIPIO" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+11.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">DAVINE ODIPIO</h3>
@@ -776,7 +796,7 @@
             <!-- Profile 12 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/12.jpg" alt="Ismail Sentong" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+12.jpg'">
+                    <img src="images/12.jpg" alt="Ismail Sentong" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+12.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">Ismail Sentong</h3>
@@ -788,7 +808,7 @@
             <!-- Profile 13 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/13.jpg" alt="ODYSSUES BRIDGEOUS MUKULA" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+13.jpg'">
+                    <img src="images/13.jpg" alt="ODYSSUES BRIDGEOUS MUKULA" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+13.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">ODYSSUES BRIDGEOUS MUKULA</h3>
@@ -800,7 +820,7 @@
             <!-- Profile 14 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/14.jpg" alt="Nalwoga shakira" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+14.jpg'">
+                    <img src="images/14.jpg" alt="Nalwoga shakira" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+14.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">Nalwoga shakira</h3>
@@ -812,7 +832,7 @@
             <!-- Profile 15 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/15.jpg" alt="Stephen Kananura" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+15.jpg'">
+                    <img src="images/15.jpg" alt="Stephen Kananura" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+15.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">Stephen Kananura</h3>
@@ -824,7 +844,7 @@
             <!-- Profile 16 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/16.jpg" alt="Ampuriire Daphine" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+16.jpg'">
+                    <img src="images/16.jpg" alt="Ampuriire Daphine" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+16.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">Ampuriire Daphine</h3>
@@ -836,7 +856,7 @@
             <!-- Profile 17 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/17.jpg" alt="Nakiberu zakia Sulaiman" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+17.jpg'">
+                    <img src="images/17.jpg" alt="Nakiberu zakia Sulaiman" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+17.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">Nakiberu zakia Sulaiman</h3>
@@ -848,7 +868,7 @@
             <!-- Profile 18 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/18.jpg" alt="CRYSTAL TUSUUBIRA" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+18.jpg'">
+                    <img src="images/18.jpg" alt="CRYSTAL TUSUUBIRA" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+18.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">CRYSTAL TUSUUBIRA</h3>
@@ -860,7 +880,7 @@
             <!-- Profile 19 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/19.jpg" alt="AMINA Mwanje" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+19.jpg'">
+                    <img src="images/19.jpg" alt="AMINA Mwanje" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+19.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">AMINA Mwanje</h3>
@@ -872,7 +892,7 @@
             <!-- Profile 20 -->
             <div class="profile-card">
                 <div class="profile-img-container">
-                    <img src="images/20.jpg" alt="Mercy Juliet Akidi" onerror="this.src='https://via.placeholder.com/400x500/1A1C24/EC008C?text=Upload+20.jpg'">
+                    <img src="images/20.jpg" alt="Mercy Juliet Akidi" onerror="this.src='https://via.placeholder.com/400x500/F4F6F8/1A1C24?text=Upload+20.jpg'">
                 </div>
                 <div class="profile-content">
                     <h3 class="profile-name">Mercy Juliet Akidi</h3>
@@ -925,7 +945,7 @@
 
     <!-- Footer / Contact -->
     <footer id="contact">
-        <h2 style="margin-bottom: 2rem; color: var(--brand-blue);">Get In Touch</h2>
+        <h2 style="margin-bottom: 2rem;">Get In Touch</h2>
         <div class="contact-info">
             <p>📍 Kampala, Uganda</p>
             <p>📞 +256 776 409793 / +256 731 020979</p>
