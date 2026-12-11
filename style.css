@@ -54,18 +54,20 @@ nav {
 .menu-toggle span { width: 25px; height: 3px; background-color: var(--brand-charcoal); transition: 0.3s; }
 
 /* =========================================
-   SLIDER (FIXED FOR LARGE SCREENS)
+   SLIDER (FIXED FOR FULL VISIBILITY & NO DISTORTION)
    ========================================= */
 .slider-container {
     margin-top: 82px; 
     width: 100%;
-    /* Using a wider aspect ratio so large screens show a big image */
-    aspect-ratio: 16 / 9; 
-    max-height: 80vh;
+    /* Using a fixed height range that looks good on desktop without chopping heads */
+    height: 75vh; 
+    min-height: 500px;
+    max-height: 800px;
     position: relative;
     overflow: hidden;
-    background-color: var(--brand-charcoal); /* Dark background for letterboxing */
+    background-color: #000; /* Dark background in case of tiny gaps */
 }
+
 .slide { 
     position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
     opacity: 0; transition: opacity 0.8s ease-in-out; 
@@ -73,11 +75,12 @@ nav {
 }
 .slide.active { opacity: 1; z-index: 1; }
 
-/* THIS FIXES THE DISTORTION AND CUT-OFF FACES */
 .slide img { 
     width: 100%; 
     height: 100%; 
-    object-fit: contain; /* Ensures the ENTIRE photo is visible */
+    object-fit: cover; 
+    /* THIS is the magic trick: it anchors the image to the top center, keeping faces in frame */
+    object-position: center top; 
 }
 
 .slide::after { 
@@ -150,7 +153,6 @@ nav {
 .stat-card p { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
 .price { font-size: 1.5rem; color: var(--brand-blue); font-weight: bold; margin: 1rem 0; }
 
-/* Profile Picture Container - Also fixed to show faces fully */
 .profile-img-container { width: 100%; height: 350px; background-color: var(--bg-light-gray); overflow: hidden; }
 .profile-img-container img { width: 100%; height: 100%; object-fit: contain; }
 .profile-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
@@ -198,11 +200,13 @@ footer a { color: var(--brand-pink); }
     .nav-links.active { display: flex; }
     .nav-links a { padding: 1.5rem; border-bottom: 1px solid var(--border-light); display: block; }
 
-    /* Mobile Slider Fix */
-    .slider-container { margin-top: 72px; aspect-ratio: 4 / 3; height: auto; max-height: 50vh; }
+    /* Mobile Slider Fix - taller to fit photos better */
+    .slider-container { margin-top: 72px; height: 50vh; min-height: 350px; }
+    .slide img { object-position: center top; } /* Keep faces visible on mobile */
+    
     .slide-text { bottom: 20px; left: 20px; right: 20px; }
-    .slide-text h2 { font-size: 1.8rem; }
-    .slide-text p { font-size: 0.9rem; }
+    .slide-text h2 { font-size: 1.5rem; }
+    .slide-text p { font-size: 0.85rem; }
     
     .hero-text { padding: 3rem 5%; }
     .hero-text h1 { font-size: 2rem; }
@@ -222,6 +226,6 @@ footer a { color: var(--brand-pink); }
 
 @media (max-width: 480px) {
     .logo-container img { height: 40px; }
-    .slide-text h2 { font-size: 1.4rem; }
+    .slide-text h2 { font-size: 1.2rem; }
     .profile-img-container { height: 320px; }
 }
