@@ -1,230 +1,291 @@
-/* =========================================
-   BRAND COLORS & BASE STYLES
-   ========================================= */
-:root {
-    --brand-pink: #EC008C;      
-    --brand-blue: #00AEEF;      
-    --brand-charcoal: #1A1C24;  
-    --bg-white: #FFFFFF;        
-    --bg-light-gray: #F4F6F8;   
-    --border-light: #E0E4E8;    
-    --text-muted: #5A5D6B;      
-    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Intake | Orators Centerstage Academy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo-container">
+            <img src="logo/logo.jpg" alt="Orators Logo" onerror="this.src='https://via.placeholder.com/150x50/FFFFFF/1A1C24?text=Logo+Missing'">
+        </div>
+        <div class="menu-toggle" id="mobile-menu"><span></span><span></span><span></span></div>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="programs.html">Programs</a>
+            <a href="profiles.html">Our People</a>
+            <a href="team.html">Team & Impact</a>
+            <a href="booking.html" class="active">Book Intake</a>
+        </div>
+    </nav>
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+    <header class="page-header"><h1>2026 Public Speaking & Confidence Intake</h1></header>
 
-body {
-    font-family: var(--font-main);
-    background-color: var(--bg-white);
-    color: var(--brand-charcoal);
-    line-height: 1.6;
-    overflow-x: hidden; 
-}
+    <section class="section">
+        <div class="booking-container">
+            <h2 style="color: var(--brand-pink); margin-bottom: 1rem; text-align: center;">Our Solution</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: var(--text-muted);">
+                Through specialized public speaking training, we transform nervous speakers into confident communicators. What makes us unique is our sustainable impact model—70% of our income directly funds educational scholarships in the communities we serve.
+            </p>
+            <hr style="border: 0; border-top: 1px solid var(--border-light); margin-bottom: 2rem;">
 
-h1, h2, h3, h4 { text-transform: uppercase; font-weight: 800; letter-spacing: 1px; color: var(--brand-charcoal); }
-a { text-decoration: none; color: var(--brand-blue); transition: color 0.3s ease; }
-a:hover { color: var(--brand-pink); }
+            <form id="booking-form">
+                <!-- Personal Info -->
+                <h3 style="color: var(--brand-blue); margin-bottom: 1rem;">1. Personal Information</h3>
+                <div class="form-group">
+                    <label>Full Names *</label>
+                    <input type="text" id="fullName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" id="phone" required placeholder="+256 700 000 000">
+                </div>
+                <div class="form-group">
+                    <label>Profession/Industry *</label>
+                    <input type="text" id="profession" required placeholder="e.g., Teacher, Entrepreneur">
+                </div>
+                <div class="form-group">
+                    <label>Years of Public Speaking Experience *</label>
+                    <select id="experience" required>
+                        <option value="">Select...</option>
+                        <option value="None">None</option>
+                        <option value="Less than 1 year">Less than 1 year</option>
+                        <option value="1-3 years">1-3 years</option>
+                        <option value="3+ years">3+ years</option>
+                    </select>
+                </div>
 
-/* =========================================
-   NAVIGATION
-   ========================================= */
-nav {
-    background-color: rgba(255, 255, 255, 0.98);
-    padding: 1rem 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: fixed;
-    width: 100%;
-    top: 0;
-    z-index: 1000;
-    border-bottom: 1px solid var(--border-light);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
+                <!-- Bio -->
+                <h3 style="color: var(--brand-blue); margin-top: 2rem; margin-bottom: 1rem;">2. Bio/Profile</h3>
+                <div class="form-group">
+                    <label>Briefly describe your background (education, career, interests) *</label>
+                    <textarea id="bio" rows="3" required placeholder="I am a..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>What are your goals for public speaking?</label>
+                    <textarea id="goals" rows="2" placeholder="e.g., business presentations, TEDx, overcoming fear"></textarea>
+                </div>
 
-.logo-container img { height: 50px; width: auto; }
+                <!-- Strengths & Weaknesses -->
+                <h3 style="color: var(--brand-blue); margin-top: 2rem; margin-bottom: 1rem;">3. Strengths & Weaknesses</h3>
+                <div class="form-group">
+                    <label>What do you consider your strengths in public speaking? *</label>
+                    <input type="text" id="strengths" required placeholder="e.g., confidence, storytelling">
+                </div>
+                <div class="form-group">
+                    <label>What are your biggest weaknesses or challenges? *</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" class="weakness" value="Stage Fright"> Stage Fright</label>
+                        <label><input type="checkbox" class="weakness" value="Lack of Confidence"> Lack of Confidence</label>
+                        <label><input type="checkbox" class="weakness" value="Poor Preparation"> Poor Preparation</label>
+                        <label><input type="checkbox" class="weakness" value="Voice Projection"> Voice Projection</label>
+                        <label><input type="checkbox" class="weakness" value="Body Language"> Body Language</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Describe a past speaking experience that didn’t go well. What happened?</label>
+                    <textarea id="pastExperience" rows="2" placeholder="Tell us what happened..."></textarea>
+                </div>
 
-.nav-links { display: flex; gap: 2rem; }
-.nav-links a { color: var(--brand-charcoal); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
-.nav-links a:hover, .nav-links a.active { color: var(--brand-pink); }
+                <!-- Commitment -->
+                <h3 style="color: var(--brand-blue); margin-top: 2rem; margin-bottom: 1rem;">4. Coaching Commitment</h3>
+                <div class="form-group">
+                    <label>Are you ready to commit to a 7-week coaching journey designed to build your confidence and communication skills? *</label>
+                    <select id="commitment" required>
+                        <option value="">Select...</option>
+                        <option value="Yes, I am ready!">Yes, I am ready!</option>
+                        <option value="I need more information first">I need more information first</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Class Types (Physical or Online) *</label>
+                    <select id="classType" required>
+                        <option value="">Select...</option>
+                        <option value="Physical (Kampala)">Physical (Kampala)</option>
+                        <option value="Online">Online</option>
+                    </select>
+                </div>
 
-.menu-toggle { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
-.menu-toggle span { width: 25px; height: 3px; background-color: var(--brand-charcoal); transition: 0.3s; }
+                <!-- Payment Details -->
+                <h3 style="color: var(--brand-blue); margin-top: 2rem; margin-bottom: 1rem;">5. Payment Details</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+                    After selecting your class option, kindly make the payment accordingly. <strong>Please make your payment and share the screenshot to our Accountant on: +256 748 120 515.</strong>
+                </p>
+                <div class="form-group">
+                    <label>How did you hear about this coaching program? *</label>
+                    <input type="text" id="referral" required placeholder="e.g., WhatsApp, Friend, Facebook">
+                </div>
 
-/* =========================================
-   SLIDER (FIXED FOR LARGE SCREENS)
-   ========================================= */
-.slider-container {
-    margin-top: 82px; 
-    width: 100%;
-    aspect-ratio: 3 / 2; 
-    max-height: 85vh; 
-    position: relative;
-    overflow: hidden;
-    background-color: var(--brand-charcoal); 
-}
-.slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease-in-out; display: flex; justify-content: center; align-items: center; }
-.slide.active { opacity: 1; z-index: 1; }
-.slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.slide::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(to top, rgba(26, 28, 36, 0.9), transparent); pointer-events: none; }
-.slide-text { position: absolute; bottom: 40px; left: 50px; z-index: 5; color: #FFFFFF; opacity: 0; transform: translateY(20px); transition: all 0.8s ease 0.3s; }
-.slide.active .slide-text { opacity: 1; transform: translateY(0); }
-.slide-text h2 { font-size: 2.5rem; margin-bottom: 5px; color: #FFFFFF; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-.slide-text p { font-size: 1.2rem; color: var(--brand-pink); font-weight: bold; text-transform: uppercase; }
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
+                    <button type="button" onclick="submitViaWhatsApp()" class="btn btn-primary" style="flex: 1; min-width: 200px;">Submit & Send via WhatsApp</button>
+                    <button type="button" onclick="submitViaEmail()" class="btn btn-secondary" style="flex: 1; min-width: 200px;">Submit via Email</button>
+                </div>
+                <div style="margin-top: 1rem; text-align: center;">
+                    <button type="button" onclick="window.print()" class="btn" style="background: #eee; color: #333; width: 100%;">Print / Save as PDF</button>
+                </div>
+            </form>
+        </div>
+    </section>
 
-.prev, .next { cursor: pointer; position: absolute; top: 50%; width: auto; margin-top: -22px; padding: 16px; color: white; font-weight: bold; font-size: 30px; transition: 0.3s ease; border-radius: 0 3px 3px 0; user-select: none; background-color: rgba(26, 28, 36, 0.6); z-index: 10; }
-.next { right: 0; border-radius: 3px 0 0 3px; }
-.prev { left: 0; }
-.prev:hover, .next:hover { background-color: var(--brand-pink); }
+    <footer id="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-info">
+            <p>📍 Kampala, Uganda</p>
+            <p>📞 +256 776 409793 / +256 731 020979</p>
+            <p>✉️ oratorscenterstage@gmail.com</p>
+        </div>
+        <p style="font-size: 0.9rem;">&copy; 2023 Orators Centerstage Academy. | <a href="http://www.oratorscenterstage.org" target="_blank">www.oratorscenterstage.org</a></p>
+    </footer>
 
-.slider-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 10; }
-.dot { width: 14px; height: 14px; background-color: rgba(255, 255, 255, 0.5); border-radius: 50%; cursor: pointer; transition: background-color 0.3s; }
-.dot.active { background-color: var(--brand-pink); transform: scale(1.3); border: 2px solid white; }
+    <div id="chatbot-container" class="chatbot-container">
+        <button id="chatbot-toggle" class="chatbot-toggle">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+        </button>
+        <div id="chatbot-window" class="chatbot-window">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <img src="logo/logo.jpg" alt="Logo" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;" onerror="this.src='https://via.placeholder.com/40x40/EC008C/FFFFFF?text=O'">
+                    <div>
+                        <h3 style="margin: 0; font-size: 1rem; color: white;">Orators Support</h3>
+                        <span style="font-size: 0.75rem; color: #ddd;">Typically replies instantly</span>
+                    </div>
+                </div>
+                <button id="chatbot-close" class="chatbot-close">&times;</button>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="chat-message bot-message">
+                    Hello! 👋 Welcome to Orators Centerstage Academy. How can we help you today? <br><br>Type your message below to chat with us on WhatsApp.
+                </div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="chat-input" placeholder="Type your message..." onkeypress="handleChatEnter(event)">
+                <button onclick="sendChatMessage()" class="chat-send-btn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
 
-/* =========================================
-   GENERAL LAYOUT & SECTIONS
-   ========================================= */
-.page-header { margin-top: 82px; padding: 4rem 5%; text-align: center; background-color: var(--bg-light-gray); border-bottom: 2px solid var(--border-light); }
-.page-header h1 { font-size: 3rem; color: var(--brand-pink); }
+    <script>
+        // Mobile Menu
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        mobileMenu.addEventListener('click', () => { navLinks.classList.toggle('active'); });
 
-.section { padding: 5rem 10%; }
-.section-alt { background-color: var(--bg-light-gray); }
-.section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; }
-.section-title::after { content: ''; display: block; width: 80px; height: 4px; background-color: var(--brand-blue); margin: 10px auto 0; }
+        // Chatbot
+        const chatbotToggle = document.getElementById('chatbot-toggle');
+        const chatbotWindow = document.getElementById('chatbot-window');
+        const chatbotClose = document.getElementById('chatbot-close');
+        const chatBody = document.getElementById('chat-body');
+        const chatInput = document.getElementById('chat-input');
+        chatbotToggle.addEventListener('click', () => { chatbotWindow.classList.toggle('active'); });
+        chatbotClose.addEventListener('click', () => { chatbotWindow.classList.remove('active'); });
+        function handleChatEnter(e) { if (e.key === 'Enter') { sendChatMessage(); } }
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (message === "") return;
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'chat-message user-message';
+            userMsgDiv.textContent = message;
+            chatBody.appendChild(userMsgDiv);
+            chatInput.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+            const botTypingDiv = document.createElement('div');
+            botTypingDiv.className = 'chat-message bot-message';
+            botTypingDiv.textContent = "Connecting you to our team on WhatsApp...";
+            chatBody.appendChild(botTypingDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+            setTimeout(() => {
+                const phoneNumber = "256776409793";
+                const encodedMessage = encodeURIComponent("Hello Orators Centerstage! I have an inquiry: " + message);
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+                window.open(whatsappUrl, '_blank');
+                chatBody.removeChild(botTypingDiv);
+                const finalBotMsg = document.createElement('div');
+                finalBotMsg.className = 'chat-message bot-message';
+                finalBotMsg.textContent = "WhatsApp opened. If it didn't open, please message us directly at +256 776 409793.";
+                chatBody.appendChild(finalBotMsg);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 1000);
+        }
 
-.hero-text { padding: 5rem 5%; text-align: center; background-color: var(--bg-white); }
-.hero-text h1 { font-size: 3.5rem; margin-bottom: 1rem; color: var(--brand-pink); }
-.hero-text p { font-size: 1.2rem; max-width: 800px; margin: 0 auto 2rem; color: var(--text-muted); }
+        // --- BOOKING FORM LOGIC ---
+        function getFormData() {
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const profession = document.getElementById('profession').value;
+            const experience = document.getElementById('experience').value;
+            const bio = document.getElementById('bio').value;
+            const goals = document.getElementById('goals').value;
+            const strengths = document.getElementById('strengths').value;
+            const weaknesses = Array.from(document.querySelectorAll('.weakness:checked')).map(cb => cb.value).join(', ');
+            const pastExperience = document.getElementById('pastExperience').value;
+            const commitment = document.getElementById('commitment').value;
+            const classType = document.getElementById('classType').value;
+            const referral = document.getElementById('referral').value;
 
-.btn { padding: 14px 35px; border-radius: 5px; font-weight: bold; text-transform: uppercase; cursor: pointer; transition: transform 0.2s, background-color 0.2s; border: none; display: inline-block; letter-spacing: 1px; text-align: center; }
-.btn-primary { background-color: var(--brand-pink); color: white; box-shadow: 0 4px 15px rgba(236, 0, 140, 0.3); }
-.btn-primary:hover { background-color: #d1007b; transform: translateY(-2px); color: white; }
-.btn-secondary { background-color: var(--brand-blue); color: white; box-shadow: 0 4px 15px rgba(0, 174, 239, 0.3); }
-.btn-secondary:hover { background-color: #0096cc; transform: translateY(-2px); color: white; }
+            // Validate required fields
+            if (!fullName || !phone || !profession || !experience || !bio || !strengths || !commitment || !classType || !referral) {
+                alert("Please fill in all required fields marked with *");
+                return null;
+            }
 
-/* =========================================
-   FLEXBOX GRIDS
-   ========================================= */
-.stats-grid, .programs-grid, .profiles-grid, .team-grid, .impact-list, .partners-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2rem;
-}
+            // Construct standard text format
+            let message = `*2026 PUBLIC SPEAKING INTAKE FORM*\n\n`;
+            message += `*1. PERSONAL INFO*\n`;
+            message += `Name: ${fullName}\n`;
+            message += `Email: ${email}\n`;
+            message += `Phone: ${phone}\n`;
+            message += `Profession: ${profession}\n`;
+            message += `Experience: ${experience}\n\n`;
+            
+            message += `*2. BIO/PROFILE*\n`;
+            message += `Background: ${bio}\n`;
+            message += `Goals: ${goals}\n\n`;
+            
+            message += `*3. STRENGTHS & WEAKNESSES*\n`;
+            message += `Strengths: ${strengths}\n`;
+            message += `Weaknesses: ${weaknesses || 'None selected'}\n`;
+            message += `Past Experience: ${pastExperience}\n\n`;
+            
+            message += `*4. COMMITMENT*\n`;
+            message += `Ready for 7 Weeks: ${commitment}\n`;
+            message += `Class Type: ${classType}\n\n`;
+            
+            message += `*5. OTHER*\n`;
+            message += `Heard about us via: ${referral}`;
 
-.stat-card, .program-card, .profile-card, .team-member, .impact-item, .partner-card {
-    background-color: var(--bg-white);
-    border-radius: 8px;
-    border: 1px solid var(--border-light);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    transition: transform 0.3s, box-shadow 0.3s;
-}
+            return message;
+        }
 
-.stat-card { flex: 0 1 calc(25% - 2rem); min-width: 220px; padding: 2rem; text-align: center; border-bottom: 4px solid var(--brand-blue); }
-.program-card { flex: 0 1 calc(25% - 2rem); min-width: 250px; padding: 2rem; text-align: center; }
-.profile-card { flex: 0 1 calc(33.333% - 2rem); min-width: 300px; display: flex; flex-direction: column; overflow: hidden; }
-.team-member, .impact-item { flex: 0 1 calc(33.333% - 2rem); min-width: 250px; padding: 1.5rem; border-left: 4px solid var(--brand-blue); }
-.partner-card { flex: 0 1 calc(50% - 2rem); min-width: 300px; padding: 2rem; text-align: center; }
+        function submitViaWhatsApp() {
+            const message = getFormData();
+            if (!message) return;
 
-.stat-card h3 { font-size: 2.5rem; color: var(--brand-pink); margin-bottom: 0.5rem; }
-.stat-card p { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
-.price { font-size: 1.5rem; color: var(--brand-blue); font-weight: bold; margin: 1rem 0; }
+            const accountantNumber = "256748120515"; 
+            const whatsappUrl = `https://wa.me/${accountantNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
 
-.profile-img-container { width: 100%; height: 350px; background-color: var(--bg-light-gray); overflow: hidden; }
-.profile-img-container img { width: 100%; height: 100%; object-fit: contain; }
-.profile-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
-.profile-name { font-size: 1.5rem; margin-bottom: 0.5rem; line-height: 1.2; }
-.profile-title { font-size: 0.85rem; color: var(--brand-pink); margin-bottom: 1rem; font-weight: bold; text-transform: uppercase; }
-.profile-bio { font-size: 0.9rem; color: var(--text-muted); flex-grow: 1; }
+        function submitViaEmail() {
+            const message = getFormData();
+            if (!message) return;
 
-.team-member h4 { margin-bottom: 0.5rem; }
-.team-member p, .impact-item { color: var(--text-muted); }
-.partner-card h4 { color: var(--brand-blue); margin-bottom: 1rem; }
-
-.approach-list, .future-list { list-style-type: none; max-width: 800px; margin: 0 auto; }
-.approach-list li, .future-list li { padding: 1rem; margin-bottom: 1rem; background: var(--bg-light-gray); border-left: 4px solid var(--brand-pink); border-radius: 4px; font-weight: 500; }
-
-footer { background-color: var(--brand-charcoal); padding: 3rem 10%; text-align: center; }
-footer p { color: #B0B3C6; margin-bottom: 1rem; }
-footer h2 { color: var(--brand-blue); margin-bottom: 2rem; }
-.contact-info { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; color: #FFFFFF; font-weight: 500; }
-footer a { color: var(--brand-pink); }
-
-/* =========================================
-   BOOKING FORM STYLES
-   ========================================= */
-.booking-container { max-width: 800px; margin: 0 auto; background: var(--bg-white); padding: 3rem; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--border-light); }
-.form-group { margin-bottom: 1.5rem; }
-.form-group label { display: block; font-weight: 700; margin-bottom: 0.5rem; color: var(--brand-charcoal); }
-.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid var(--border-light); border-radius: 5px; font-family: var(--font-main); font-size: 1rem; }
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--brand-blue); box-shadow: 0 0 0 2px rgba(0, 174, 239, 0.2); }
-.checkbox-group { display: flex; flex-wrap: wrap; gap: 1rem; }
-.checkbox-group label { font-weight: 500; display: flex; align-items: center; gap: 8px; cursor: pointer; }
-.checkbox-group input[type="checkbox"] { width: auto; }
-
-/* =========================================
-   CHATBOT WIDGET STYLES
-   ========================================= */
-.chatbot-container { position: fixed; bottom: 30px; right: 30px; z-index: 9999; font-family: var(--font-main); }
-.chatbot-toggle { background-color: var(--brand-pink); color: white; border: none; border-radius: 50%; width: 60px; height: 60px; display: flex; justify-content: center; align-items: center; cursor: pointer; box-shadow: 0 4px 15px rgba(236, 0, 140, 0.4); transition: transform 0.3s; }
-.chatbot-toggle:hover { transform: scale(1.1); }
-.chatbot-window { display: none; position: absolute; bottom: 80px; right: 0; width: 350px; max-width: calc(100vw - 40px); background-color: var(--bg-white); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; flex-direction: column; border: 1px solid var(--border-light); animation: slideUp 0.3s ease; }
-@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-.chatbot-window.active { display: flex; }
-.chat-header { background-color: var(--brand-charcoal); padding: 15px; display: flex; justify-content: space-between; align-items: center; }
-.chat-header-info { display: flex; align-items: center; gap: 10px; }
-.chatbot-close { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; line-height: 1; }
-.chat-body { padding: 15px; height: 300px; overflow-y: auto; background-color: var(--bg-light-gray); display: flex; flex-direction: column; gap: 10px; }
-.chat-message { padding: 10px 15px; border-radius: 15px; font-size: 0.9rem; max-width: 85%; line-height: 1.4; }
-.bot-message { background-color: var(--bg-white); color: var(--brand-charcoal); border-bottom-left-radius: 0; align-self: flex-start; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-.user-message { background-color: var(--brand-blue); color: white; border-bottom-right-radius: 0; align-self: flex-end; }
-.chat-footer { padding: 10px; background-color: var(--bg-white); display: flex; gap: 10px; border-top: 1px solid var(--border-light); }
-.chat-footer input { flex-grow: 1; padding: 10px; border: 1px solid var(--border-light); border-radius: 20px; outline: none; font-family: var(--font-main); }
-.chat-footer input:focus { border-color: var(--brand-blue); }
-.chat-send-btn { background-color: var(--brand-pink); border: none; border-radius: 50%; width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: background-color 0.3s; }
-.chat-send-btn:hover { background-color: #d1007b; }
-
-/* =========================================
-   RESPONSIVE DESIGN
-   ========================================= */
-@media (max-width: 1024px) {
-    .section { padding: 4rem 5%; }
-    .stat-card, .program-card { flex: 0 1 calc(50% - 2rem); } 
-    .profile-card, .team-member, .impact-item, .partner-card { flex: 0 1 calc(50% - 2rem); } 
-    .booking-container { padding: 2rem; }
-}
-
-@media (max-width: 768px) {
-    .menu-toggle { display: flex; }
-    .nav-links { position: absolute; top: 100%; left: 0; width: 100%; background-color: var(--bg-white); flex-direction: column; gap: 0; text-align: center; box-shadow: 0 5px 10px rgba(0,0,0,0.1); display: none; }
-    .nav-links.active { display: flex; }
-    .nav-links a { padding: 1.5rem; border-bottom: 1px solid var(--border-light); display: block; }
-
-    .slider-container { margin-top: 72px; aspect-ratio: 4 / 3; height: auto; max-height: 50vh; }
-    .slide-text { bottom: 20px; left: 20px; right: 20px; }
-    .slide-text h2 { font-size: 1.5rem; }
-    .slide-text p { font-size: 0.85rem; }
-    
-    .hero-text { padding: 3rem 5%; }
-    .hero-text h1 { font-size: 2rem; }
-    .page-header { margin-top: 72px; padding: 3rem 5%; }
-    .page-header h1 { font-size: 2rem; }
-    .section { padding: 3rem 5%; }
-    .section-title { font-size: 2rem; }
-
-    .stat-card, .program-card, .profile-card, .team-member, .impact-item, .partner-card { flex: 0 1 100%; }
-    .profile-img-container { height: 400px; } 
-    footer { padding: 2rem 5%; }
-    .contact-info { flex-direction: column; gap: 1rem; }
-    
-    .chatbot-window { width: calc(100vw - 40px); bottom: 80px; }
-}
-
-@media (max-width: 480px) {
-    .logo-container img { height: 40px; }
-    .slide-text h2 { font-size: 1.2rem; }
-    .profile-img-container { height: 320px; }
-    .booking-container { padding: 1.5rem; }
-}
+            const subject = encodeURIComponent("2026 Public Speaking Intake Application");
+            // Note: \n won't format perfectly in all email clients via mailto, but this is standard fallback
+            const body = encodeURIComponent(message.replace(/\*/g, '')); 
+            const emailUrl = `mailto:oratorscenterstage@gmail.com?subject=${subject}&body=${body}`;
+            window.location.href = emailUrl;
+        }
+    </script>
+</body>
+</html>
