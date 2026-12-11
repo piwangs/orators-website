@@ -11,7 +11,16 @@
         <div class="logo-container">
             <img src="logo/logo.jpg" alt="Orators Logo" onerror="this.src='https://via.placeholder.com/150x50/FFFFFF/1A1C24?text=Logo+Missing'">
         </div>
-        <div class="nav-links">
+        
+        <!-- Hamburger Menu Icon -->
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="nav-links" id="nav-links">
             <a href="index.html" class="active">Home</a>
             <a href="about.html">About Us</a>
             <a href="programs.html">Programs</a>
@@ -100,6 +109,17 @@
         <p style="font-size: 0.9rem;">&copy; 2023 Orators Centerstage Academy. | <a href="http://www.oratorscenterstage.org" target="_blank">www.oratorscenterstage.org</a></p>
     </footer>
 
+    <!-- Mobile Menu Script -->
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+
+    <!-- Slider Script -->
     <script>
         let slideIndex = 0;
         let slides = document.querySelectorAll(".slide");
