@@ -20,7 +20,7 @@ body {
     background-color: var(--bg-white);
     color: var(--brand-charcoal);
     line-height: 1.6;
-    overflow-x: hidden; /* Prevents horizontal scrolling on mobile */
+    overflow-x: hidden; 
 }
 
 h1, h2, h3, h4 { text-transform: uppercase; font-weight: 800; letter-spacing: 1px; color: var(--brand-charcoal); }
@@ -28,7 +28,7 @@ a { text-decoration: none; color: var(--brand-blue); transition: color 0.3s ease
 a:hover { color: var(--brand-pink); }
 
 /* =========================================
-   NAVIGATION (DESKTOP & MOBILE)
+   NAVIGATION
    ========================================= */
 nav {
     background-color: rgba(255, 255, 255, 0.98);
@@ -50,26 +50,46 @@ nav {
 .nav-links a { color: var(--brand-charcoal); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
 .nav-links a:hover, .nav-links a.active { color: var(--brand-pink); }
 
-/* Hamburger Menu Icon (Hidden on Desktop) */
 .menu-toggle { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
 .menu-toggle span { width: 25px; height: 3px; background-color: var(--brand-charcoal); transition: 0.3s; }
 
 /* =========================================
-   SLIDER (HOME PAGE)
+   SLIDER (FIXED FOR LARGE SCREENS)
    ========================================= */
 .slider-container {
     margin-top: 82px; 
     width: 100%;
+    /* Using a wider aspect ratio so large screens show a big image */
+    aspect-ratio: 16 / 9; 
+    max-height: 80vh;
     position: relative;
     overflow: hidden;
-    background-color: var(--bg-light-gray); 
-    height: 65vh; /* Default height for large screens */
+    background-color: var(--brand-charcoal); /* Dark background for letterboxing */
 }
-.slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease-in-out; display: flex; justify-content: center; align-items: center; }
+.slide { 
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+    opacity: 0; transition: opacity 0.8s ease-in-out; 
+    display: flex; justify-content: center; align-items: center; 
+}
 .slide.active { opacity: 1; z-index: 1; }
-.slide img { width: 100%; height: 100%; object-fit: cover; }
-.slide::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(to top, rgba(26, 28, 36, 0.9), transparent); pointer-events: none; }
-.slide-text { position: absolute; bottom: 40px; left: 50px; z-index: 5; color: #FFFFFF; opacity: 0; transform: translateY(20px); transition: all 0.8s ease 0.3s; }
+
+/* THIS FIXES THE DISTORTION AND CUT-OFF FACES */
+.slide img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: contain; /* Ensures the ENTIRE photo is visible */
+}
+
+.slide::after { 
+    content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 40%; 
+    background: linear-gradient(to top, rgba(26, 28, 36, 0.9), transparent); 
+    pointer-events: none; 
+}
+
+.slide-text { 
+    position: absolute; bottom: 40px; left: 50px; z-index: 5; 
+    color: #FFFFFF; opacity: 0; transform: translateY(20px); transition: all 0.8s ease 0.3s; 
+}
 .slide.active .slide-text { opacity: 1; transform: translateY(0); }
 .slide-text h2 { font-size: 2.5rem; margin-bottom: 5px; color: #FFFFFF; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
 .slide-text p { font-size: 1.2rem; color: var(--brand-pink); font-weight: bold; text-transform: uppercase; }
@@ -103,7 +123,7 @@ nav {
 .btn-primary:hover { background-color: #d1007b; transform: translateY(-2px); color: white; }
 
 /* =========================================
-   FLEXBOX GRIDS (Bulletproof Responsiveness)
+   FLEXBOX GRIDS
    ========================================= */
 .stats-grid, .programs-grid, .profiles-grid, .team-grid, .impact-list, .partners-grid {
     display: flex;
@@ -112,7 +132,6 @@ nav {
     gap: 2rem;
 }
 
-/* Base Card Styles */
 .stat-card, .program-card, .profile-card, .team-member, .impact-item, .partner-card {
     background-color: var(--bg-white);
     border-radius: 8px;
@@ -121,18 +140,17 @@ nav {
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
-/* Specific Card Sizes (Desktop) */
 .stat-card { flex: 0 1 calc(25% - 2rem); min-width: 220px; padding: 2rem; text-align: center; border-bottom: 4px solid var(--brand-blue); }
 .program-card { flex: 0 1 calc(25% - 2rem); min-width: 250px; padding: 2rem; text-align: center; }
 .profile-card { flex: 0 1 calc(33.333% - 2rem); min-width: 300px; display: flex; flex-direction: column; overflow: hidden; }
 .team-member, .impact-item { flex: 0 1 calc(33.333% - 2rem); min-width: 250px; padding: 1.5rem; border-left: 4px solid var(--brand-blue); }
 .partner-card { flex: 0 1 calc(50% - 2rem); min-width: 300px; padding: 2rem; text-align: center; }
 
-/* Card Interior Styling */
 .stat-card h3 { font-size: 2.5rem; color: var(--brand-pink); margin-bottom: 0.5rem; }
 .stat-card p { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
 .price { font-size: 1.5rem; color: var(--brand-blue); font-weight: bold; margin: 1rem 0; }
 
+/* Profile Picture Container - Also fixed to show faces fully */
 .profile-img-container { width: 100%; height: 350px; background-color: var(--bg-light-gray); overflow: hidden; }
 .profile-img-container img { width: 100%; height: 100%; object-fit: contain; }
 .profile-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
@@ -144,11 +162,9 @@ nav {
 .team-member p, .impact-item { color: var(--text-muted); }
 .partner-card h4 { color: var(--brand-blue); margin-bottom: 1rem; }
 
-/* Lists */
 .approach-list, .future-list { list-style-type: none; max-width: 800px; margin: 0 auto; }
 .approach-list li, .future-list li { padding: 1rem; margin-bottom: 1rem; background: var(--bg-light-gray); border-left: 4px solid var(--brand-pink); border-radius: 4px; font-weight: 500; }
 
-/* Footer */
 footer { background-color: var(--brand-charcoal); padding: 3rem 10%; text-align: center; }
 footer p { color: #B0B3C6; margin-bottom: 1rem; }
 footer h2 { color: var(--brand-blue); margin-bottom: 2rem; }
@@ -156,21 +172,17 @@ footer h2 { color: var(--brand-blue); margin-bottom: 2rem; }
 footer a { color: var(--brand-pink); }
 
 /* =========================================
-   RESPONSIVE DESIGN (TABLETS & MOBILE)
+   RESPONSIVE DESIGN
    ========================================= */
 
-/* Tablets (1024px and down) */
 @media (max-width: 1024px) {
     .section { padding: 4rem 5%; }
-    .stat-card, .program-card { flex: 0 1 calc(50% - 2rem); } /* 2 columns */
-    .profile-card, .team-member, .impact-item, .partner-card { flex: 0 1 calc(50% - 2rem); } /* 2 columns */
+    .stat-card, .program-card { flex: 0 1 calc(50% - 2rem); } 
+    .profile-card, .team-member, .impact-item, .partner-card { flex: 0 1 calc(50% - 2rem); } 
 }
 
-/* Mobile Devices (768px and down) */
 @media (max-width: 768px) {
-    /* Navigation Mobile Menu */
     .menu-toggle { display: flex; }
-    
     .nav-links {
         position: absolute;
         top: 100%;
@@ -181,39 +193,33 @@ footer a { color: var(--brand-pink); }
         gap: 0;
         text-align: center;
         box-shadow: 0 5px 10px rgba(0,0,0,0.1);
-        display: none; /* Toggled by JS */
+        display: none; 
     }
-    
     .nav-links.active { display: flex; }
     .nav-links a { padding: 1.5rem; border-bottom: 1px solid var(--border-light); display: block; }
 
-    /* Layout Adjustments */
-    .slider-container { margin-top: 72px; height: 45vh; }
+    /* Mobile Slider Fix */
+    .slider-container { margin-top: 72px; aspect-ratio: 4 / 3; height: auto; max-height: 50vh; }
     .slide-text { bottom: 20px; left: 20px; right: 20px; }
     .slide-text h2 { font-size: 1.8rem; }
     .slide-text p { font-size: 0.9rem; }
     
     .hero-text { padding: 3rem 5%; }
     .hero-text h1 { font-size: 2rem; }
-    
     .page-header { margin-top: 72px; padding: 3rem 5%; }
     .page-header h1 { font-size: 2rem; }
-    
     .section { padding: 3rem 5%; }
     .section-title { font-size: 2rem; }
 
-    /* Make all cards take up 100% width on phones */
     .stat-card, .program-card, .profile-card, .team-member, .impact-item, .partner-card {
         flex: 0 1 100%;
     }
     
-    .profile-img-container { height: 400px; } /* Taller images on mobile */
-    
+    .profile-img-container { height: 400px; } 
     footer { padding: 2rem 5%; }
     .contact-info { flex-direction: column; gap: 1rem; }
 }
 
-/* Small Phones (480px and down) */
 @media (max-width: 480px) {
     .logo-container img { height: 40px; }
     .slide-text h2 { font-size: 1.4rem; }
