@@ -130,6 +130,7 @@
                 </div>
                 <div style="margin-top: 1rem; text-align: center;">
                     <button type="button" onclick="window.print()" class="btn" style="background: #eee; color: #333; width: 100%;">Print / Save as PDF</button>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Once saved as PDF, send it to +256 776 409793 on WhatsApp.</p>
                 </div>
             </form>
         </div>
@@ -283,8 +284,9 @@
             const message = getFormData();
             if (!message) return;
 
-            const accountantNumber = "256748120515"; 
-            const whatsappUrl = `https://wa.me/${accountantNumber}?text=${encodeURIComponent(message)}`;
+            // Official Company WhatsApp Number
+            const companyNumber = "256776409793"; 
+            const whatsappUrl = `https://wa.me/${companyNumber}?text=${encodeURIComponent(message)}`;
             window.open(whatsappUrl, '_blank');
         }
 
