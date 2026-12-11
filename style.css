@@ -54,18 +54,17 @@ nav {
 .menu-toggle span { width: 25px; height: 3px; background-color: var(--brand-charcoal); transition: 0.3s; }
 
 /* =========================================
-   SLIDER (FIXED FOR FULL VISIBILITY & NO DISTORTION)
+   SLIDER (FIXED FOR BIG SCREENS - NO CROPPING)
    ========================================= */
 .slider-container {
     margin-top: 82px; 
     width: 100%;
-    /* Using a fixed height range that looks good on desktop without chopping heads */
-    height: 75vh; 
-    min-height: 500px;
-    max-height: 800px;
+    /* This forces the box to be the exact landscape shape of your photos (3:2) */
+    aspect-ratio: 3 / 2; 
+    max-height: 85vh; 
     position: relative;
     overflow: hidden;
-    background-color: #000; /* Dark background in case of tiny gaps */
+    background-color: var(--brand-charcoal); 
 }
 
 .slide { 
@@ -78,9 +77,9 @@ nav {
 .slide img { 
     width: 100%; 
     height: 100%; 
+    /* Because the box is now the exact same shape as the photo, 'cover' will NOT crop faces */
     object-fit: cover; 
-    /* THIS is the magic trick: it anchors the image to the top center, keeping faces in frame */
-    object-position: center top; 
+    object-position: center; 
 }
 
 .slide::after { 
@@ -200,10 +199,8 @@ footer a { color: var(--brand-pink); }
     .nav-links.active { display: flex; }
     .nav-links a { padding: 1.5rem; border-bottom: 1px solid var(--border-light); display: block; }
 
-    /* Mobile Slider Fix - taller to fit photos better */
-    .slider-container { margin-top: 72px; height: 50vh; min-height: 350px; }
-    .slide img { object-position: center top; } /* Keep faces visible on mobile */
-    
+    /* Mobile Slider Fix - slightly taller so photos look good */
+    .slider-container { margin-top: 72px; aspect-ratio: 4 / 3; height: auto; max-height: 50vh; }
     .slide-text { bottom: 20px; left: 20px; right: 20px; }
     .slide-text h2 { font-size: 1.5rem; }
     .slide-text p { font-size: 0.85rem; }
