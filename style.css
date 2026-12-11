@@ -28,7 +28,7 @@ a { text-decoration: none; color: var(--brand-blue); transition: color 0.3s ease
 a:hover { color: var(--brand-pink); }
 
 /* =========================================
-   NAVIGATION
+   NAVIGATION & LOGO FIX
    ========================================= */
 nav {
     background-color: rgba(255, 255, 255, 0.98);
@@ -44,7 +44,19 @@ nav {
     box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
 
-.logo-container img { height: 50px; width: auto; }
+/* FORCES THE LOGO TO STAY SMALL */
+.logo-container {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0; 
+}
+
+.logo-container img { 
+    height: 50px; 
+    width: auto;
+    max-width: 180px; /* Prevents it from stretching horizontally */
+    object-fit: contain;
+}
 
 .nav-links { display: flex; gap: 2rem; }
 .nav-links a { color: var(--brand-charcoal); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
