@@ -28,7 +28,7 @@ a { text-decoration: none; color: var(--brand-blue); transition: color 0.3s ease
 a:hover { color: var(--brand-pink); }
 
 /* =========================================
-   NAVIGATION & LOGO FIX
+   NAVIGATION & LOGO (FIXED OVERLAP)
    ========================================= */
 nav {
     background-color: rgba(255, 255, 255, 0.98);
@@ -47,13 +47,13 @@ nav {
 .logo-container {
     display: flex;
     align-items: center;
-    flex-shrink: 0; 
+    flex-shrink: 0; /* Prevents logo from shrinking */
 }
 
 .logo-container img { 
     height: 50px; 
     width: auto;
-    max-width: 180px; 
+    max-width: 180px; /* Prevents logo from stretching */
     object-fit: contain;
 }
 
@@ -65,7 +65,7 @@ nav {
 .menu-toggle span { width: 25px; height: 3px; background-color: var(--brand-charcoal); transition: 0.3s; }
 
 /* =========================================
-   SLIDER (FIXED FOR LARGE SCREENS)
+   SLIDER
    ========================================= */
 .slider-container {
     margin-top: 82px; 
@@ -157,50 +157,19 @@ nav {
 .approach-list, .future-list { list-style-type: none; max-width: 800px; margin: 0 auto; }
 .approach-list li, .future-list li { padding: 1rem; margin-bottom: 1rem; background: var(--bg-light-gray); border-left: 4px solid var(--brand-pink); border-radius: 4px; font-weight: 500; }
 
+/* =========================================
+   FOOTER & SOCIAL MEDIA (FIXED OVERLAP)
+   ========================================= */
 footer { background-color: var(--brand-charcoal); padding: 3rem 10%; text-align: center; }
 footer p { color: #B0B3C6; margin-bottom: 1rem; }
 footer h2 { color: var(--brand-blue); margin-bottom: 2rem; }
 .contact-info { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; color: #FFFFFF; font-weight: 500; }
 footer a { color: var(--brand-pink); }
 
-/* =========================================
-   FIXED SOCIAL MEDIA ICONS
-   ========================================= */
-.social-links {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-    flex-wrap: wrap; /* Prevents overlapping */
-    width: 100%;
-}
-
-.social-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.1);
-    color: white;
-    transition: all 0.3s ease;
-    flex-shrink: 0; /* Prevents squishing */
-}
-
-.social-icon:hover {
-    background-color: var(--brand-pink);
-    transform: translateY(-3px) scale(1.1);
-    color: white;
-}
-
-.social-icon svg {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
-    display: block;
-}
+.social-links { display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-bottom: 2rem; flex-wrap: wrap; width: 100%; }
+.social-icon { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.1); color: white; transition: all 0.3s ease; flex-shrink: 0; }
+.social-icon:hover { background-color: var(--brand-pink); transform: translateY(-3px) scale(1.1); color: white; }
+.social-icon svg { width: 20px; height: 20px; fill: currentColor; display: block; }
 
 /* =========================================
    BOOKING FORM STYLES
@@ -277,5 +246,5 @@ footer a { color: var(--brand-pink); }
     .slide-text h2 { font-size: 1.2rem; }
     .profile-img-container { height: 320px; }
     .booking-container { padding: 1.5rem; }
-    .social-icon { width: 40px; height: 40px; } /* Slightly smaller on mobile */
+    .social-icon { width: 40px; height: 40px; }
 }
