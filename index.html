@@ -11,15 +11,7 @@
         <div class="logo-container">
             <img src="logo/logo.jpg" alt="Orators Logo" onerror="this.src='https://via.placeholder.com/150x50/FFFFFF/1A1C24?text=Logo+Missing'">
         </div>
-        
-        <!-- Hamburger Menu Icon -->
-        <div class="menu-toggle" id="mobile-menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-
-        <!-- Navigation Links -->
+        <div class="menu-toggle" id="mobile-menu"><span></span><span></span><span></span></div>
         <div class="nav-links" id="nav-links">
             <a href="index.html" class="active">Home</a>
             <a href="about.html">About Us</a>
@@ -29,7 +21,6 @@
         </div>
     </nav>
 
-    <!-- SLIDER -->
     <div class="slider-container">
         <div class="slide active">
             <img src="events/event1.jpg" alt="Event 1" onerror="this.src='https://via.placeholder.com/1200x800/F4F6F8/1A1C24?text=Upload+event1.jpg'">
@@ -59,10 +50,8 @@
             <img src="events/event7.jpg" alt="Event 7" onerror="this.src='https://via.placeholder.com/1200x800/F4F6F8/1A1C24?text=Upload+event7.jpg'">
             <div class="slide-text"><h2>Recognizing Talent</h2><p>Rewarding Hard Work</p></div>
         </div>
-
         <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
         <a class="next" onclick="changeSlide(1)">&#10095;</a>
-
         <div class="slider-dots">
             <span class="dot active" onclick="currentSlide(0)"></span>
             <span class="dot" onclick="currentSlide(1)"></span>
@@ -109,17 +98,40 @@
         <p style="font-size: 0.9rem;">&copy; 2023 Orators Centerstage Academy. | <a href="http://www.oratorscenterstage.org" target="_blank">www.oratorscenterstage.org</a></p>
     </footer>
 
-    <!-- Mobile Menu Script -->
+    <div id="chatbot-container" class="chatbot-container">
+        <button id="chatbot-toggle" class="chatbot-toggle">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+        </button>
+        <div id="chatbot-window" class="chatbot-window">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <img src="logo/logo.jpg" alt="Logo" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;" onerror="this.src='https://via.placeholder.com/40x40/EC008C/FFFFFF?text=O'">
+                    <div>
+                        <h3 style="margin: 0; font-size: 1rem; color: white;">Orators Support</h3>
+                        <span style="font-size: 0.75rem; color: #ddd;">Typically replies instantly</span>
+                    </div>
+                </div>
+                <button id="chatbot-close" class="chatbot-close">&times;</button>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="chat-message bot-message">
+                    Hello! 👋 Welcome to Orators Centerstage Academy. How can we help you today? <br><br>Type your message below to chat with us on WhatsApp.
+                </div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="chat-input" placeholder="Type your message..." onkeypress="handleChatEnter(event)">
+                <button onclick="sendChatMessage()" class="chat-send-btn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const mobileMenu = document.getElementById('mobile-menu');
         const navLinks = document.getElementById('nav-links');
-        mobileMenu.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-    </script>
+        mobileMenu.addEventListener('click', () => { navLinks.classList.toggle('active'); });
 
-    <!-- Slider Script -->
-    <script>
         let slideIndex = 0;
         let slides = document.querySelectorAll(".slide");
         let dots = document.querySelectorAll(".dot");
@@ -136,6 +148,42 @@
         function changeSlide(n) { clearInterval(slideInterval); showSlides(slideIndex += n); slideInterval = setInterval(() => { changeSlide(1) }, 5000); }
         showSlides(slideIndex);
         slideInterval = setInterval(() => { changeSlide(1) }, 5000);
+
+        const chatbotToggle = document.getElementById('chatbot-toggle');
+        const chatbotWindow = document.getElementById('chatbot-window');
+        const chatbotClose = document.getElementById('chatbot-close');
+        const chatBody = document.getElementById('chat-body');
+        const chatInput = document.getElementById('chat-input');
+        chatbotToggle.addEventListener('click', () => { chatbotWindow.classList.toggle('active'); });
+        chatbotClose.addEventListener('click', () => { chatbotWindow.classList.remove('active'); });
+        function handleChatEnter(e) { if (e.key === 'Enter') { sendChatMessage(); } }
+        function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (message === "") return;
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'chat-message user-message';
+            userMsgDiv.textContent = message;
+            chatBody.appendChild(userMsgDiv);
+            chatInput.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+            const botTypingDiv = document.createElement('div');
+            botTypingDiv.className = 'chat-message bot-message';
+            botTypingDiv.textContent = "Connecting you to our team on WhatsApp...";
+            chatBody.appendChild(botTypingDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+            setTimeout(() => {
+                const phoneNumber = "256776409793";
+                const encodedMessage = encodeURIComponent("Hello Orators Centerstage! I have an inquiry: " + message);
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+                window.open(whatsappUrl, '_blank');
+                chatBody.removeChild(botTypingDiv);
+                const finalBotMsg = document.createElement('div');
+                finalBotMsg.className = 'chat-message bot-message';
+                finalBotMsg.textContent = "WhatsApp opened. If it didn't open, please message us directly at +256 776 409793.";
+                chatBody.appendChild(finalBotMsg);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 1000);
+        }
     </script>
 </body>
 </html>
