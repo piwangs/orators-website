@@ -1,0 +1,23 @@
+{
+  "name": "Orators Centerstage Academy",
+  "short_name": "Orators",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#1A1C24",
+  "theme_color": "#EC008C",
+  "description": "Expert-led public speaking training that transforms anxious speakers into confident, persuasive communicators.",
+  "icons": [
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
