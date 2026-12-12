@@ -1,7 +1,8 @@
 {
   "name": "Orators Centerstage Academy",
   "short_name": "Orators",
-  "start_url": "/index.html",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1A1C24",
   "theme_color": "#EC008C",
